@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>WebRTC P2P (Video & VOIP)</h2>
+    <video id="localVideo" autoplay muted playsinline style="width:200px; border:1px solid red;"></video>
+    <video id="remoteVideo" autoplay playsinline style="width:200px; border:1px solid blue;"></video>
+    
+    <div>
+        <button onclick="startStream()">เปิดกล้อง/ไมค์</button>
+    </div>
+
+    <script>
+        let localStream;
+        let peerConnection;
+
+        async function startStream() {
+            // HTML5 API ดึงทั้งภาพ (Video) และเสียง (VOIP)
+            localStream = await navigator.mediaDevices.getUserMedia({ 
+                video: true, 
+                audio: true // นี่คือส่วนของ VOIP
+            });
+            document.getElementById('localVideo').srcObject = localStream;
+            console.log("กล้องและเสียงพร้อมใช้งาน");
+        }
+
+        // หมายเหตุ: การจะส่งไปหาอีกคน "ต้องมี Signaling" 
+        // เพื่อส่งข้อมูลจาก RTCPeerConnection.createOffer() ไปให้อีกฝ่าย
+    </script>
+</body>
+</html>
